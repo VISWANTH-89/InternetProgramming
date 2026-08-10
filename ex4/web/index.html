@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Portal Registration Form</title>
+<style>
+body{
+font-family: Arial, sans-serif;
+background-color:#f2f2f2;
+}
+h2{
+text-align:center;
+color:blue;
+}
+form{
+width:420px;
+margin:auto;
+background:white;
+padding:20px;
+border:2px solid black;
+border-radius:10px;
+}
+label{
+font-weight:bold;
+}
+input, textarea, select{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+box-sizing:border-box;
+}
+input[type="radio"]{
+width:auto;
+}
+.buttons{
+text-align:center;
+margin-top:15px;
+}
+.buttons input{
+width:120px;
+padding:10px;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+margin:5px;
+}
+#submit{
+background-color:blue;
+}
+#submit:hover{
+background-color:green;
+}
+#clear{
+background-color:red;
+}
+#clear:hover{
+background-color:darkred;
+}
+</style>
+<script>
+function validateForm()
+{
+let name = document.forms["jobform"]["fullname"].value;
+let email = document.forms["jobform"]["email"].value;
+let password = document.forms["jobform"]["password"].value;
+let phone = document.forms["jobform"]["phone"].value;
+let qualification = document.forms["jobform"]["qualification"].value;
+let job = document.forms["jobform"]["jobposition"].value;
+let skills = document.forms["jobform"]["skills"].value;
+let experience = document.forms["jobform"]["experience"].value;
+let address = document.forms["jobform"]["address"].value;
+if(name == "")
+{
+alert("Please enter Full Name");
+return false;
+}
+if(email == "")
+{
+alert("Please enter Email");
+return false;
+}
+if(password == "")
+{
+alert("Please enter Password");
+return false;
+}
+if(phone == "")
+{
+alert("Please enter Phone Number");
+return false;
+}
+if(qualification == "")
+{
+alert("Please enter Qualification");
+return false;
+}
+if(job == "")
+{
+alert("Please enter Job Position");
+return false;
+}
+if(skills == "")
+{
+alert("Please select Skill");
+return false;
+}
+if(experience == "")
+{
+alert("Please enter Experience");
+return false;
+}
+if(address == "")
+{
+alert("Please enter Address");
+return false;
+}
+alert("Registered Successfully!");
+document.getElementById("jobform").reset();
+return false;
+}
+</script>
+</head>
+<body>
+<h2>Job Portal Registration Form</h2>
+<form id="jobform" name="jobform" onsubmit="return validateForm()">
+<label>Full Name</label>
+<input type="text" name="fullname" placeholder="Enter Full Name">
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter Email">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password">
+<label>Phone Number</label>
+<input type="tel" name="phone" placeholder="Enter Phone Number">
+<label>Gender</label><br>
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+<br><br>
+<label>Qualification</label>
+<input type="text" name="qualification" placeholder="Enter Qualification">
+<label>Job Position</label>
+<input type="text" name="jobposition" placeholder="Enter Job Position">
+<label>Skills</label>
+<select name="skills">
+<option value="">Select Skill</option>
+<option>HTML</option>
+<option>CSS</option>
+<option>JavaScript</option>
+<option>Python</option>
+<option>Java</option>
+<option>C</option>
+<option>C++</option>
+</select>
+<label>Experience (Years)</label>
+<input type="number" name="experience" placeholder="Enter Experience">
+<label>Resume (Optional)</label>
+<input type="file" name="resume">
+<label>Address</label>
+<textarea name="address" rows="4" placeholder="Enter Address"></textarea>
+<div class="buttons">
+<input type="submit" id="submit" value="Submit">
+<input type="reset" id="clear" value="Clear">
+</div>
+</form>
+</body>
+</html>
