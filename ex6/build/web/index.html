@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 500px;
+            max-width: 100%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 7px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Movie Ticket Booking</h1>
+
+    <form action="MovieServlet" method="post">
+
+        <!-- 1. Name -->
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <!-- 2. Mobile Number -->
+        <label>Mobile Number:</label>
+        <input type="tel" name="mobile" required>
+
+        <!-- 3. Movie -->
+        <label>Movie:</label>
+        <input type="text" name="movie" required>
+
+        <!-- 4. Theater Name -->
+        <label>Theater Name:</label>
+        <input type="text" name="theater" required>
+
+        <!-- 5. Date -->
+        <label>Date:</label>
+        <input type="date" name="date" required>
+
+        <!-- 6. Show Time -->
+        <label>Show Time:</label>
+        <input type="text" name="time" required>
+
+        <!-- 7. Seat Type -->
+        <label>Seat Type:</label>
+        <select name="seatType" required>
+            <option value="">Select Seat Type</option>
+            <option value="Regular">Regular</option>
+            <option value="Premium">Premium</option>
+            <option value="VIP">VIP</option>
+        </select>
+
+        <!-- 8. Number of Tickets -->
+        <label>Number of Tickets:</label>
+        <input type="number" name="tickets" min="1" max="10" required>
+
+        <!-- 9. Payment Method -->
+        <label>Payment Method:</label>
+        <select name="payment" required>
+            <option value="">Select Payment Method</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash">Cash</option>
+        </select>
+
+        <button type="submit">Book Ticket</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
